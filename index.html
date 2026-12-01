@@ -2403,10 +2403,13 @@
       projectAchievements.innerHTML = '';
       
       // Create thumbnails
-      videoConfig.projects.forEach((videoId, index) => {
-        const data = videoData.projects[index];
-        const thumbnail = document.createElement('div');
-        thumbnail.className = `thumbnail ${index === 0 ? 'active' : ''}`;
+    videoConfig.projects.forEach((videoId, index) => {
+    const data = videoData.projects[index];
+
+    if (!data) return;
+
+    const thumbnail = document.createElement('div');
+    thumbnail.className = `thumbnail ${index === 0 ? 'active' : ''}`;
         thumbnail.innerHTML = `
           <div class="thumbnail-img" style="background-image: url('https://img.youtube.com/vi/${videoId}/maxresdefault.jpg')">
             <div class="play-icon">
